@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be my Christmas wish?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', sans-serif;
+        }
+
+        body {
+            background-color: #f3f1ed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .lights-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .bulb {
+            animation: twinkle 1.6s infinite alternate;
+        }
+
+        .bulb:nth-child(even) {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.55; }
+            100% { opacity: 1; }
+        }
+
+        .center-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            max-width: 1050px;
+            margin-top: 35px;
+        }
+
+        .character {
+            width: 155px;
+            height: 155px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #9e2a2b;
+            font-size: 1.9rem;
+            font-weight: bold;
+            margin-bottom: 28px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 14px 38px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            color: #ffffff;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #yesBtn {
+            background-color: #0b4f32;
+        }
+
+        #noBtn {
+            background-color: #b83227;
+        }
+
+        #screen2, #gift1Screen, #gift2Screen, #gift3Screen {
+            display: none;
+            animation: fadeIn 0.45s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .gifts-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .gift-card {
+            background-color: #e6e2dc;
+            border-radius: 18px;
+            padding: 22px 26px;
+            width: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .gift-card:hover, .gift-card:active {
+            transform: translateY(-6px) scale(1.04);
+            background-color: #dcd6cd;
+        }
+
+        .gift-icon {
+            width: 95px;
+            height: 95px;
+            margin-bottom: 14px;
+        }
+
+        .gift-label {
+            color: #2b2b2b;
+            font-size: 1.05rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* ================= GIFT 1: رسائل رومانسية داخل الإطارات ================= */
+        .memories-layout {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+            width: 100%;
+        }
+
+        .mem-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .polaroid {
+            background: #ffffff;
+            padding: 10px 10px 24px 10px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            border: 1px solid #e2ded8;
+            width: 165px;
+        }
+
+        .note-box {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 100%);
+            border: 1px dashed #e6a8a8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            text-align: center;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #7d1f20;
+        }
+
+        .note-box span.mini-heart {
+            font-style: normal;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .rot-left { transform: rotate(-5deg); }
+        .rot-right { transform: rotate(4deg); }
+        .rot-slight-left { transform: rotate(-2deg); }
+        .rot-slight-right { transform: rotate(3deg); }
+
+        .strips-pair {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .photostrip {
+            background: #ffffff;
+            padding: 8px 8px 18px 8px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            border: 1px solid #dcd8d0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            width: 112px;
+        }
+
+        .strip-note {
+            width: 100%;
+            height: 62px;
+            background: linear-gradient(135deg, #fdf8f5 0%, #f7e8e3 100%);
+            border: 1px solid #edd5ce;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            text-align: center;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 0.72rem;
+            line-height: 1.25;
+            color: #8b1e1e;
+            font-weight: bold;
+        }
+
+        .caption-text {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-weight: bold;
+            color: #2b2b2b;
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+
+        .caption-main {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-weight: bold;
+            color: #8b1e1e;
+            font-size: 1.25rem;
+            margin-top: 8px;
+        }
+
+        .sparkle {
+            color: #a8a29a;
+            font-size: 1.2rem;
+            user-select: none;
+        }
+
+        /* ================= GIFT 2: الأسطوانة والأغنية ================= */
+        .song-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 820px;
+        }
+
+        .vinyl-card {
+            background-color: #dce4e3;
+            border-radius: 22px;
+            padding: 28px;
+            width: 310px;
+            height: 310px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+        }
+
+        .vinyl-disc {
+            width: 245px;
+            height: 245px;
+            border-radius: 50%;
+            background: repeating-radial-gradient(
+                #181818,
+                #181818 5px,
+                #262626 6px,
+                #141414 8px
+            );
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+            animation: spinRecord 6s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .vinyl-disc.playing {
+            animation-play-state: running;
+        }
+
+        .vinyl-disc::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(
+                transparent 0deg,
+                rgba(255,255,255,0.14) 35deg,
+                transparent 75deg,
+                transparent 180deg,
+                rgba(255,255,255,0.14) 215deg,
+                transparent 255deg
+            );
+            pointer-events: none;
+        }
+
+        .vinyl-label {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background-color: #d69c93;
+            border: 3px solid #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .vinyl-label span {
+            font-size: 0.7rem;
+            color: #ffffff;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            transform: rotate(35deg);
+        }
+
+        .vinyl-hole {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #dce4e3;
+            position: absolute;
+            z-index: 3;
+        }
+
+        @keyframes spinRecord {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .player-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 370px;
+            max-width: 95vw;
+        }
+
+        .song-title {
+            color: #9e2a2b;
+            font-size: 1.35rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .media-card {
+            background-color: #dce4e3;
+            border-radius: 22px;
+            padding: 14px;
+            width: 100%;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .video-frame {
+            width: 100%;
+            height: 195px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #1a1a1a;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .video-poster {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+        }
+
+        .video-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .yt-red-btn {
+            position: absolute;
+            width: 64px;
+            height: 44px;
+            background-color: #ff0000;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+            transition: transform 0.2s ease;
+        }
+
+        .video-poster:hover .yt-red-btn {
+            transform: scale(1.08);
+        }
+
+        .yt-red-btn::after {
+            content: "";
+            border-style: solid;
+            border-width: 10px 0 10px 18px;
+            border-color: transparent transparent transparent #ffffff;
+            margin-left: 4px;
+        }
+
+        .video-caption {
+            position: absolute;
+            bottom: 8px;
+            left: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.65);
+            color: #fff;
+            font-size: 0.78rem;
+            padding: 5px 10px;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .green-controls {
+            background-color: #174936;
+            border-radius: 16px;
+            padding: 14px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ctrl-buttons {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .ctrl-icon {
+            color: #b7c4b8;
+            font-size: 1.1rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .play-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: #c2c5aa;
+            color: #174936;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+            transition: transform 0.15s ease;
+        }
+
+        .play-circle:active {
+            transform: scale(0.92);
+        }
+
+        .progress-bar {
+            width: 85%;
+            height: 4px;
+            background-color: rgba(255,255,255,0.25);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #c2c5aa;
+            position: absolute;
+            top: -3px;
+            left: 38%;
+        }
+
+        /* ================= GIFT 3: رسالة الحب ================= */
+        .letter-card {
+            background-color: #ece9e2;
+            border: 1.5px solid #c9c3b8;
+            border-radius: 22px;
+            padding: 34px 40px;
+            max-width: 820px;
+            width: 95%;
+            text-align: left;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        .letter-heading {
+            font-family: 'Brush Script MT', 'Segoe Script', 'Georgia', cursive;
+            font-style: italic;
+            font-size: 2rem;
+            color: #2b2b2b;
+            margin-bottom: 18px;
+            font-weight: normal;
+        }
+
+        .letter-body p {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 1.08rem;
+            line-height: 1.65;
+            color: #2c2c2c;
+            margin-bottom: 16px;
+        }
+
+        .letter-sign {
+            font-family: 'Brush Script MT', 'Segoe Script', 'Georgia', cursive;
+            font-style: italic;
+            font-size: 1.65rem;
+            color: #2b2b2b;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .back-btn {
+            margin-top: 26px;
+            background-color: #9e2a2b;
+            padding: 11px 32px;
+            font-size: 1.05rem;
+            border-radius: 10px;
+        }
+
+        .back-btn:hover {
+            background-color: #7d1f20;
+        }
+
+        @media (max-width: 600px) {
+            .letter-card {
+                padding: 24px 22px;
+            }
+            .letter-body p {
+                font-size: 0.98rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خيط الأضواء العلوي -->
+    <svg class="lights-wrapper" viewBox="0 0 1000 70" preserveAspectRatio="none">
+        <path d="M0,5 Q250,45 500,15 T1000,25" fill="none" stroke="#444" stroke-width="2.5"/>
+        <ellipse class="bulb" cx="80" cy="21" rx="6" ry="9" fill="#2ecc71"/>
+        <ellipse class="bulb" cx="180" cy="27" rx="6" ry="9" fill="#f1c40f"/>
+        <ellipse class="bulb" cx="280" cy="26" rx="6" ry="9" fill="#e74c3c"/>
+        <ellipse class="bulb" cx="380" cy="20" rx="6" ry="9" fill="#3498db"/>
+        <ellipse class="bulb" cx="480" cy="15" rx="6" ry="9" fill="#e74c3c"/>
+        <ellipse class="bulb" cx="580" cy="14" rx="6" ry="9" fill="#2ecc71"/>
+        <ellipse class="bulb" cx="680" cy="17" rx="6" ry="9" fill="#f1c40f"/>
+        <ellipse class="bulb" cx="780" cy="21" rx="6" ry="9" fill="#e74c3c"/>
+        <ellipse class="bulb" cx="880" cy="24" rx="6" ry="9" fill="#2ecc71"/>
+        <ellipse class="bulb" cx="960" cy="25" rx="6" ry="9" fill="#3498db"/>
+    </svg>
+
+    <!-- الشاشة 1: السؤال -->
+    <div class="center-box" id="screen1">
+        <svg class="character" viewBox="0 0 200 200">
+            <path d="M65 80 L58 45 L85 62 Q100 57 115 62 L142 45 L135 80 Q150 105 145 155 L55 155 Q50 105 65 80 Z" fill="none" stroke="#1a1a1a" stroke-width="3.5" stroke-linejoin="round"/>
+            <ellipse cx="75" cy="105" rx="10" ry="6" fill="#f4979c"/>
+            <ellipse cx="125" cy="105" rx="10" ry="6" fill="#f4979c"/>
+            <line x1="71" y1="102" x2="74" y2="108" stroke="#d64550" stroke-width="2"/>
+            <line x1="76" y1="102" x2="79" y2="108" stroke="#d64550" stroke-width="2"/>
+            <line x1="121" y1="102" x2="124" y2="108" stroke="#d64550" stroke-width="2"/>
+            <line x1="126" y1="102" x2="129" y2="108" stroke="#d64550" stroke-width="2"/>
+            <path d="M82 145 Q78 95 92 95 Q100 95 97 145" fill="#f3f1ed" stroke="#1a1a1a" stroke-width="3.5"/>
+            <path d="M118 145 Q122 95 108 95 Q100 95 103 145" fill="#f3f1ed" stroke="#1a1a1a" stroke-width="3.5"/>
+            <path d="M152 72 Q158 65 157 76" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M160 85 Q167 80 164 90" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M150 105 L160 102 M152 113 L162 113" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M50 105 L40 102 M48 113 L38 113" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+
+        <h1>Be my Christmas wish? 🎄</h1>
+
+        <div class="buttons">
+            <button id="yesBtn" type="button" onclick="goToGifts()">YES</button>
+            <button id="noBtn" type="button" onclick="growYes()">NO</button>
+        </div>
+    </div>
+
+    <!-- الشاشة 2: الهدايا الثلاثة -->
+    <div class="center-box" id="screen2">
+        <h1 style="margin-bottom: 15px;">I knew you'd say yes! 🎄</h1>
+
+        <svg class="character" viewBox="0 0 220 190" style="width: 170px; height: 150px;">
+            <path d="M105 22 C105 16 96 16 96 22 C96 28 105 34 105 34 C105 34 114 28 114 22 C114 16 105 16 105 22 Z" fill="#e65c65" stroke="#1a1a1a" stroke-width="2"/>
+            <path d="M72 42 C72 37 64 37 64 42 C64 47 72 52 72 52 C72 52 80 47 80 42 C80 37 72 37 72 42 Z" fill="#e65c65" stroke="#1a1a1a" stroke-width="2"/>
+            <path d="M75 142 C75 137 68 137 68 142 C68 147 75 151 75 151 C75 151 82 147 82 142 C82 137 75 137 75 142 Z" fill="#e65c65" stroke="#1a1a1a" stroke-width="2"/>
+            <path d="M85 65 L80 45 L98 58 Q112 55 125 65 Q145 85 135 125 Q115 140 85 125 Q75 95 85 65 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="3.5" stroke-linejoin="round"/>
+            <circle cx="93" cy="82" r="4" fill="#1a1a1a"/>
+            <circle cx="115" cy="82" r="4" fill="#1a1a1a"/>
+            <path d="M99 84 Q102 89 105 84 Q108 89 111 84" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="86" cy="91" rx="6" ry="3.5" fill="#f4979c"/>
+            <path d="M150 78 C150 62 125 62 125 80 C125 98 150 115 150 115 C150 115 175 98 175 80 C175 62 150 62 150 78 Z" fill="#e04f5f" stroke="#1a1a1a" stroke-width="3"/>
+            <path d="M105 102 Q125 105 138 98" fill="none" stroke="#1a1a1a" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M110 120 Q135 128 155 112" fill="none" stroke="#1a1a1a" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+
+        <div class="gifts-grid">
+            <div class="gift-card" onclick="openGift(1)">
+                <svg class="gift-icon" viewBox="0 0 120 120">
+                    <path d="M60 35 C40 15 25 30 45 38 Z" fill="#1b4332" stroke="#081c15" stroke-width="2.5"/>
+                    <path d="M60 35 C80 15 95 30 75 38 Z" fill="#1b4332" stroke="#081c15" stroke-width="2.5"/>
+                    <circle cx="60" cy="36" r="5" fill="#2d6a4f" stroke="#081c15" stroke-width="2"/>
+                    <rect x="22" y="36" width="76" height="16" rx="3" fill="#ffffff" stroke="#b83227" stroke-width="2.5"/>
+                    <path d="M32 36 L25 52 M48 36 L41 52 M78 36 L71 52 M92 36 L85 52" stroke="#b83227" stroke-width="5"/>
+                    <rect x="26" y="52" width="68" height="54" rx="4" fill="#ffffff" stroke="#b83227" stroke-width="2.5"/>
+                    <path d="M40 52 L26 75 M55 52 L26 100 M85 52 L52 106 M94 72 L74 106" stroke="#b83227" stroke-width="6"/>
+                    <rect x="54" y="36" width="12" height="70" fill="#1b4332" stroke="#081c15" stroke-width="2"/>
+                </svg>
+                <span class="gift-label">GIFT 1</span>
+            </div>
+
+            <div class="gift-card" onclick="openGift(2)">
+                <svg class="gift-icon" viewBox="0 0 120 120">
+                    <path d="M60 35 C40 15 25 30 45 38 Z" fill="#1b4332" stroke="#081c15" stroke-width="2.5"/>
+                    <path d="M60 35 C80 15 95 30 75 38 Z" fill="#1b4332" stroke="#081c15" stroke-width="2.5"/>
+                    <circle cx="60" cy="36" r="5" fill="#2d6a4f" stroke="#081c15" stroke-width="2"/>
+                    <rect x="22" y="36" width="76" height="16" rx="3" fill="#ffffff" stroke="#b83227" stroke-width="2.5"/>
+                    <path d="M32 36 L25 52 M48 36 L41 52 M78 36 L71 52 M92 36 L85 52" stroke="#b83227" stroke-width="5"/>
+                    <rect x="26" y="52" width="68" height="54" rx="4" fill="#ffffff" stroke="#b83227" stroke-width="2.5"/>
+                    <path d="M40 52 L26 75 M55 52 L26 100 M85 52 L52 106 M94 72 L74 106" stroke="#b83227" stroke-width="6"/>
+                    <rect x="54" y="36" width="12" height="70" fill="#1b4332" stroke="#081c15" stroke-width="2"/>
+                </svg>
+                <span class="gift-label">GIFT 2</span>
+            </div>
+
+            <div class="gift-card" onclick="openGift(3)">
+                <svg class="gift-icon" viewBox="0 0 120 120">
+                    <path d="M60 35 C40 15 25 30 45 38 Z" fill="#1b4332" stroke="#081c15" stroke-width="2.5"/>
+                    <path d="M60 35 C80 15 95 30 75 38 Z" fill="#1b4332" stroke="#081c15" stroke-width="2.5"/>
+                    <circle cx="60" cy="36" r="5" fill="#2d6a4f" stroke="#081c15" stroke-width="2"/>
+                    <rect x="22" y="36" width="76" height="16" rx="3" fill="#ffffff" stroke="#b83227" stroke-width="2.5"/>
+                    <path d="M32 36 L25 52 M48 36 L41 52 M78 36 L71 52 M92 36 L85 52" stroke="#b83227" stroke-width="5"/>
+                    <rect x="26" y="52" width="68" height="54" rx="4" fill="#ffffff" stroke="#b83227" stroke-width="2.5"/>
+                    <path d="M40 52 L26 75 M55 52 L26 100 M85 52 L52 106 M94 72 L74 106" stroke="#b83227" stroke-width="6"/>
+                    <rect x="54" y="36" width="12" height="70" fill="#1b4332" stroke="#081c15" stroke-width="2"/>
+                </svg>
+                <span class="gift-label">GIFT 3</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشاشة 3: محتوى GIFT 1 (الرسائل الرومانسية وسط الإطارات) -->
+    <div class="center-box" id="gift1Screen">
+        <div class="memories-layout">
+            <div class="mem-col">
+                <div class="polaroid rot-right">
+                    <div class="note-box">
+                        <span class="mini-heart">❤️</span>
+                        You are the best thing that ever happened to me.
+                    </div>
+                </div>
+                <div class="polaroid rot-slight-left">
+                    <div class="note-box">
+                        <span class="mini-heart">✨</span>
+                        Every second with you feels like pure magic.
+                    </div>
+                </div>
+                <p class="caption-text">my favorite moments</p>
+            </div>
+
+            <span class="sparkle">✦ ✧</span>
+
+            <div class="mem-col">
+                <div class="strips-pair">
+                    <div class="photostrip rot-slight-left">
+                        <div class="strip-note">I love your smile 💕</div>
+                        <div class="strip-note">My safe place 🏡</div>
+                        <div class="strip-note">Always in my heart ❤️</div>
+                        <div class="strip-note">My sweetest wish 🎄</div>
+                    </div>
+                    <div class="photostrip rot-slight-right">
+                        <div class="strip-note">Forever & always ♾️</div>
+                        <div class="strip-note">You complete me 💖</div>
+                        <div class="strip-note">My lucky star ⭐</div>
+                        <div class="strip-note">I adore you 🥰</div>
+                    </div>
+                </div>
+                <p class="caption-main">Christmas memories</p>
+            </div>
+
+            <span class="sparkle">✧ ✦</span>
+
+            <div class="mem-col">
+                <div class="polaroid rot-left">
+                    <div class="note-box">
+                        <span class="mini-heart">💖</span>
+                        My heart beats faster every time I see your name.
+                    </div>
+                </div>
+                <div class="polaroid rot-slight-right">
+                    <div class="note-box">
+                        <span class="mini-heart">🎄</span>
+                        Thank you for making my life brighter every day.
+                    </div>
+                </div>
+                <p class="caption-text">us, this Christmas</p>
+            </div>
+        </div>
+
+        <button class="back-btn" type="button" onclick="backToGifts()">Go back</button>
+    </div>
+
+    <!-- الشاشة 4: محتوى GIFT 2 (الأغنية والأسطوانة) -->
+    <div class="center-box" id="gift2Screen">
+        <div class="song-container">
+            <div class="vinyl-card">
+                <div class="vinyl-disc" id="vinylDisc">
+                    <div class="vinyl-label">
+                        <span>bridestory</span>
+                    </div>
+                    <div class="vinyl-hole"></div>
+                </div>
+            </div>
+
+            <div class="player-side">
+                <div class="song-title">Our Christmas song</div>
+                <div class="media-card">
+                    <div class="video-frame" id="videoContainer" onclick="playSong()">
+                        <div class="video-poster" id="videoPoster">
+                            <img id="ytThumb" alt="Ed Sheeran - Perfect">
+                            <div class="yt-red-btn"></div>
+                            <div class="video-caption">Ed Sheeran - Perfect (Official Music Video)</div>
+                        </div>
+                    </div>
+                    <div class="green-controls">
+                        <div class="ctrl-buttons">
+                            <span class="ctrl-icon">⏮</span>
+                            <div class="play-circle" id="playPauseBtn" onclick="toggleDisc()">▶</div>
+                            <span class="ctrl-icon">⏭</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="back-btn" type="button" onclick="backToGifts()">Go back</button>
+    </div>
+
+    <!-- الشاشة 5: محتوى GIFT 3 (الرسالة الرومانسية) -->
+    <div class="center-box" id="gift3Screen">
+        <div class="letter-card">
+            <h2 class="letter-heading">My Christmas love</h2>
+            <div class="letter-body">
+                <p>My love, if I could wrap up everything I feel for you and put it under the Christmas tree, there would never be enough ribbons. You have made this year warmer, brighter, and more beautiful just by being in it. Every little moment with you means more to me than you know.</p>
+                <p>I love the way we laugh at the simplest things, the way your messages make my day, and how even ordinary moments become memories when they are shared with you. On the difficult days, I hope you always remember that you have someone who believes in you and is cheering for you.</p>
+                <p>This Christmas, I am not wishing for anything expensive or perfect. I am wishing for more time with you, more hugs, more late-night conversations, and many more Christmases together. Wherever life takes us, I hope we keep choosing each other. Thank you for being my favorite person and my most beautiful gift. Merry Christmas, my love. I love you more than words could ever say.</p>
+            </div>
+            <div class="letter-sign">All my love</div>
+        </div>
+
+        <button class="back-btn" type="button" onclick="backToGifts()">Go back</button>
+    </div>
+
+    <script>
+        var count = 0;
+        var isSpinning = false;
+        var videoLoaded = false;
+        var videoId = "2Vv-BfVoq4g";
+
+        // تحميل الصورة المصغرة ديال الفيديو تلقائياً
+        window.onload = function() {
+            var thumb = document.getElementById('ytThumb');
+            if (thumb) {
+                thumb.src = "https://ytimg.com" + videoId + "/hqdefault.jpg";
+            }
+        };
+
+        function growYes() {
+            if (count < 6) {
+                count++;
+                var yes = document.getElementById('yesBtn');
+                var no = document.getElementById('noBtn');
+                
+                yes.style.fontSize = (1.25 + count * 0.45) + 'rem';
+                yes.style.padding = (14 + count * 8) + 'px ' + (38 + count * 16) + 'px';
+                
+                if (count === 6) {
+                    no.style.display = 'none';
+                }
+            }
+        }
+
+        function goToGifts() {
+            document.getElementById('screen1').style.display = 'none';
+            document.getElementById('screen2').style.display = 'flex';
+        }
+
+        function openGift(giftNumber) {
+            document.getElementById('screen2').style.display = 'none';
+            if (giftNumber === 1) {
+                document.getElementById('gift1Screen').style.display = 'flex';
+            } else if (giftNumber === 2) {
+                document.getElementById('gift2Screen').style.display = 'flex';
+            } else if (giftNumber === 3) {
+                document.getElementById('gift3Screen').style.display = 'flex';
+            }
+        }
+
+        function playSong() {
+            var disc = document.getElementById('vinylDisc');
+            var btn = document.getElementById('playPauseBtn');
+            disc.classList.add('playing');
+            btn.innerText = '⏸';
+            isSpinning = true;
+
+            if (!videoLoaded) {
+                var container = document.getElementById('videoContainer');
+                var embedUrl = "https://youtube.com" + videoId + "?autoplay=1";
+                container.innerHTML = '<iframe width="100%" height="100%" src="' + embedUrl + '" title="Ed Sheeran - Perfect" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+                videoLoaded = true;
+            }
+        }
+
+        function toggleDisc() {
+            var disc = document.getElementById('vinylDisc');
+            var btn = document.getElementById('playPauseBtn');
+            if (!videoLoaded) {
+                playSong();
+                return;
+            }
+            isSpinning = !isSpinning;
+            if (isSpinning) {
+                disc.classList.add('playing');
+                btn.innerText = '⏸';
+            } else {
+                disc.classList.remove('playing');
+                btn.innerText = '▶';
+            }
+        }
+
+        function backToGifts() {
+            document.getElementById('gift1Screen').style.display = 'none';
+            document.getElementById('gift2Screen').style.display = 'none';
+            document.getElementById('gift3Screen').style.display = 'none';
+            document.getElementById('screen2').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
